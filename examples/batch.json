@@ -1,0 +1,110 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "products": [
+        {
+          "id": "a",
+          "price": 100,
+          "stock": 3
+        },
+        {
+          "id": "b",
+          "price": 250,
+          "stock": 2
+        }
+      ],
+      "orders": [
+        {
+          "id": "one",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 2
+            },
+            {
+              "id": "b",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 1
+            },
+            {
+              "id": "b",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": "three",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "products": [
+        {
+          "id": "a",
+          "price": 100,
+          "stock": 3
+        },
+        {
+          "id": "b",
+          "price": 250,
+          "stock": 2
+        }
+      ],
+      "orders": [
+        {
+          "id": "one",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 2
+            },
+            {
+              "id": "b",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 1
+            },
+            {
+              "id": "b",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "id": "three",
+          "items": [
+            {
+              "id": "a",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
