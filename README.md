@@ -8,20 +8,29 @@ A stock reservation is meaningful only if every line item can be satisfied. This
 
 The inventory store validates products and checks the requested quantity before committing an order. The independent reservation ledger accumulates quantities per SKU, updates stock only when every product has enough inventory and caches outcomes by order ID.
 
+### All-or-nothing stock reservation
+
+The reservation ledger checks accumulated line quantities before changing stock and reuses the outcome for a repeated order ID.
+
 ```mermaid
 flowchart TD
-    A["Product stock and order lines"]
-    B["Validate and confirm orders"]
-    C["Apply atomic reservation ledger"]
-    D["Remaining stock and order report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Products and stock ledger"] --> B["Next order"]
+    B --> C{"Order ID already recorded?"}
+    C -->|Yes| D["Reuse stored outcome"]
+    C -->|No| E["Aggregate line quantities by product"]
+    E --> F{"All product IDs and quantities valid?"}
+    F -->|No| X["Reject invalid input"]
+    F -->|Yes| G{"Enough stock for every product?"}
+    G -->|No| H["Record rejection with no stock mutation"]
+    G -->|Yes| I["Deduct all reserved quantities"]
+    I --> J["Calculate order total"]
+    J --> K["Store reservation outcome"]
+    H --> K
+    D --> L{"More orders?"}
+    K --> L
+    L -->|Yes| B
+    L -->|No| M["Return stock, order outcomes and revenue"]
 ```
-
-The two branches use the same input. `stock_reservations.py` contributes its own findings to the report assembled by `order_replay.py`, so the results can be inspected side by side.
 
 ## Getting started
 
